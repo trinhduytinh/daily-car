@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sun World Ba Na Hills - Số Hóa Sổ Nhật Ký Vận Hành Cáp Treo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme">
+  <!-- MAIN CONTAINER -->
+  <div class="app-layout">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <span class="brand-title">SUN WORLD</span>
+          <span class="brand-subtitle">BA NA HILLS</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">ĐIỀU HÀNH & GIÁM SÁT</div>
+        <a href="#status" class="nav-item">
+          <i class="fa-solid fa-house"></i>
+          <span>Tổng quan</span>
+        </a>
+        <a href="#map" class="nav-item">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>Bản đồ hệ thống</span>
+        </a>
+        <a href="#lines" class="nav-item">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Tình trạng tuyến</span>
+        </a>
+        
+        <!-- SỔ NHẬT KÝ & CHECKLIST SUITE -->
+        <div class="nav-section-title">SỔ NHẬT KÝ & CHECKLIST</div>
+        <a href="#logbook" class="nav-item active" onclick="switchAppTab('tab-entry')">
+          <i class="fa-solid fa-book-bookmark"></i>
+          <span>Nhật ký vận hành</span>
+          <span class="badge-pill pulse">Mới</span>
+        </a>
+        <a href="#checklists" class="nav-item" onclick="switchAppTab('tab-checklists')">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <span>Checklist Mở / Đóng cửa</span>
+        </a>
+
+        <div class="nav-section-title">GIÁM SÁT & VẬN HÀNH</div>
+        <a href="#camera" class="nav-item">
+          <i class="fa-solid fa-video"></i>
+          <span>Camera giám sát</span>
+        </a>
+        <a href="#weather" class="nav-item">
+          <i class="fa-solid fa-cloud-sun-rain"></i>
+          <span>Thời tiết</span>
+        </a>
+        
+        <div class="nav-section-title">QUẢN LÝ KỸ THUẬT</div>
+        <a href="#staff" class="nav-item">
+          <i class="fa-solid fa-users-gear"></i>
+          <span>Nhân sự trực ca</span>
+        </a>
+        <a href="#incidents" class="nav-item">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>Sự cố</span>
+          <span class="badge-pill danger">2</span>
+        </a>
+        <a href="#maintenance" class="nav-item">
+          <i class="fa-solid fa-wrench"></i>
+          <span>Bảo trì</span>
+        </a>
+        <a href="#passengers" class="nav-item">
+          <i class="fa-solid fa-chart-simple"></i>
+          <span>Lưu lượng khách</span>
+        </a>
+        <a href="#devices" class="nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Thiết bị</span>
+        </a>
+        <a href="#sop" class="nav-item">
+          <i class="fa-solid fa-book"></i>
+          <span>SOP - Hướng dẫn</span>
+        </a>
+        <a href="#reports" class="nav-item">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Báo cáo & KPI</span>
+        </a>
+        <a href="#settings" class="nav-item">
+          <i class="fa-solid fa-sliders"></i>
+          <span>Cài đặt hệ thống</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="collapse-btn" id="btnSidebarToggle">
+          <i class="fa-solid fa-circle-chevron-left"></i>
+          <span>Thu gọn menu</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="main-wrapper">
+      
+      <!-- TOP HEADER -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title">TRUNG TÂM ĐIỀU HÀNH HỆ THỐNG CÁP TREO</h1>
+          <div class="breadcrumb">
+            <span>Vận hành</span>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span class="active">Nhật Ký Vận Hành Cáp Treo</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Weather Widget -->
+          <div class="weather-widget">
+            <div class="weather-item"><i class="fa-solid fa-cloud-sun"></i> <span>20°C</span></div>
+            <div class="weather-item"><i class="fa-solid fa-wind"></i> <span>8 m/s</span></div>
+            <div class="weather-item"><i class="fa-solid fa-droplet"></i> <span>85%</span></div>
+          </div>
+
+          <!-- Notification -->
+          <div class="icon-btn-wrapper">
+            <button class="icon-btn" title="Thông báo hệ thống">
+              <i class="fa-regular fa-bell"></i>
+              <span class="noti-badge">2</span>
+            </button>
+          </div>
+
+          <!-- User Profile -->
+          <div class="user-profile">
+            <div class="avatar-circle">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div class="user-info">
+              <div class="user-name">Nguyễn Văn A</div>
+              <div class="user-role">Trưởng bộ phận Vận hành</div>
+            </div>
+            <div class="current-datetime" id="liveClock">
+              Chủ nhật, 23/08/2026 18:38:01
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- LOGBOOK WORKSPACE AREA -->
+      <main class="content-area">
+        
+        <!-- MODULE HEADER & TABS -->
+        <div class="module-header-card glass-panel">
+          <div class="module-info">
+            <div class="module-icon">
+              <i class="fa-solid fa-file-signature"></i>
+            </div>
+            <div>
+              <h2 class="module-heading">NHẬT KÝ VẬN HÀNH CÁP TREO</h2>
+            </div>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="module-actions">
+            <div class="shift-status-pill status-draft" id="shiftStatusBadge">
+              <span class="dot"></span>
+              <span class="status-text">Đang nhập ca trực (Bản nháp)</span>
+            </div>
+            <button class="btn btn-secondary" id="btnAutoFillSample">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Điền dữ liệu mẫu
+            </button>
+            <button class="btn btn-secondary" id="btnSaveDraft">
+              <i class="fa-regular fa-floppy-disk"></i> Lưu nháp (Auto)
+            </button>
+            <button class="btn btn-primary" id="btnSubmitShift">
+              <i class="fa-solid fa-file-circle-check"></i> Chốt & Gửi ca trực
+            </button>
+          </div>
+        </div>
+
+        <!-- NAVIGATION TABS (4 CLEAN TABS) -->
+        <div class="tab-nav-wrapper">
+          <div class="tab-list">
+            <button class="tab-btn active" data-tab="tab-entry">
+              <i class="fa-solid fa-book-bookmark"></i>
+              <span>1. Nhật ký vận hành</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-checklists">
+              <i class="fa-solid fa-clipboard-check"></i>
+              <span>2. Checklist Mở / Đóng Cửa</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-history">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>3. Lịch sử & Duyệt chốt</span>
+              <span class="counter-badge">14 Ca</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-preview">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>4. Xem mẫu in & Xuất PDF</span>
+            </button>
+          </div>
+          
+          <div class="tab-quick-info">
+            <span class="text-muted">Tuyến đang chọn:</span>
+            <span class="highlight-code">Tuyến L4 (Ga Debay - Morin)</span>
+          </div>
+        </div>
+
+        <!-- ================= TAB 1: FORM NHẬP SỔ CA HÔM NAY ================= -->
+        <div class="tab-content active" id="tab-entry">
+          <form id="logbookForm" onsubmit="return false;">
+
+            <!-- PHẦN I: THÔNG TIN CHUNG & NHÂN SỰ TRỰC CA (NVVH) -->
+            <section class="section-card glass-panel" id="sec-header">
+              <div class="section-header">
+                <div class="sec-title-group">
+                  <span class="sec-num">PHẦN I</span>
+                  <h3 class="sec-title">Thông Tin Chung, Chỉ Số Giờ & Nhân Sự Vận Hành (NVVH)</h3>
+                </div>
+                <span class="badge-tag info">Bắt buộc nhập</span>
+              </div>
+
+              <!-- THÔNG TIN TUYẾN & NGÀY -->
+              <div class="form-grid-4">
+                <div class="form-group">
+                  <label class="form-label"><i class="fa-solid fa-cable-car"></i> Tên Tuyến cáp</label>
+                  <select class="form-control" id="selectRoute">
+                    <option value="Tuyến Cáp 1 (Suối Mơ - Bà Nà)">Tuyến Cáp 1 (Suối Mơ - Bà Nà)</option>
+                    <option value="Tuyến Cáp 2 (Debay - Morin)">Tuyến Cáp 2 (Debay - Morin)</option>
+                    <option value="Tuyến Cáp 3 (Thác Tóc Tiên - L'Indochine)">Tuyến Cáp 3 (Thác Tóc Tiên - L'Indochine)</option>
+                    <option value="Tuyến Cáp 4 (Hội An - Marseille)" selected>Tuyến Cáp 4 (Hội An - Marseille)</option>
+                    <option value="Tuyến Cáp 5 (Bordeaux - Louvre)">Tuyến Cáp 5 (Bordeaux - Louvre)</option>
+                    <option value="Tuyến Cáp 6 (Champa - Taipa)">Tuyến Cáp 6 (Champa - Taipa)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><i class="fa-solid fa-warehouse"></i> Ga Vận hành</label>
+                  <select class="form-control" id="selectStation">
+                    <option value="Ga 1 (Suối Mơ)">Ga 1 (Suối Mơ)</option>
+                    <option value="Ga 2 (Bà Nà)">Ga 2 (Bà Nà)</option>
+                    <option value="Ga 3 (Debay)">Ga 3 (Debay)</option>
+                    <option value="Ga 4 (Morin)">Ga 4 (Morin)</option>
+                    <option value="Ga 9 (Hội An - Marseille)" selected>Ga 9 (Hội An - Marseille)</option>
+                    <option value="Ga Louvre">Ga Louvre</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><i class="fa-regular fa-calendar"></i> Ngày vận hành</label>
+                  <input type="date" class="form-control" id="inputDate" value="2026-08-23" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label"><i class="fa-regular fa-clock"></i> Giờ khởi động máy</label>
+                  <input type="time" class="form-control" id="inputStartupTime" value="06:30" />
+                </div>
+              </div>
+
+              <!-- CHỈ SỐ GIỜ VẬN HÀNH (HOUR METER COUNTER) -->
+              <div class="hour-meter-box mt-3 mb-4">
+                <div class="table-subheading">
+                  <i class="fa-solid fa-stopwatch text-cyan"></i> Chỉ số giờ vận hành công tơ máy
+                </div>
+                <div class="hour-meter-inputs">
+                  <div class="form-group">
+                    <label class="form-label-sm">Chỉ số Đầu ngày (h):</label>
+                    <input type="number" step="0.01" class="form-control form-control-sm font-mono text-cyan" id="meterStart" value="32702.00" oninput="calcMeterHours()" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label-sm">Chỉ số Cuối ngày (h):</label>
+                    <input type="number" step="0.01" class="form-control form-control-sm font-mono text-cyan" id="meterEnd" value="32715.82" oninput="calcMeterHours()" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label-sm">Tổng thời gian máy chạy trong ngày:</label>
+                    <div class="meter-result" id="meterResult">13.82 giờ (13h 49m)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BẢNG THÔNG TIN VỀ NVVH (TỪ SỔ THỰC TẾ) -->
+              <div class="table-subheading mt-3">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                  <span><i class="fa-solid fa-users-gear text-cyan"></i> Thông tin về Nhân Viên Vận Hành (NVVH)</span>
+                  <button type="button" class="btn btn-xs btn-secondary" onclick="addStaffRow()">
+                    <i class="fa-solid fa-plus"></i> Thêm NVVH
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;" class="text-center">STT</th>
+                      <th style="width: 260px;">Họ và tên NVVH</th>
+                      <th style="width: 140px;" class="text-center">Giờ Vào</th>
+                      <th style="width: 140px;" class="text-center">Giờ Ra</th>
+                      <th style="width: 160px;" class="text-center">Thời lượng trực</th>
+                      <th style="width: 180px;" class="text-center">Ký xác nhận</th>
+                      <th style="width: 60px;" class="text-center">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="staffTableBody">
+                    <tr>
+                      <td class="text-center">1</td>
+                      <td><input type="text" class="form-control form-control-sm" value="N. Thanh An" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center staff-in" value="13:30" onchange="calcStaffDuration(this)" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center staff-out" value="17:00" onchange="calcStaffDuration(this)" /></td>
+                      <td class="text-center font-mono text-cyan staff-dur">3h 30m</td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('staff_1', 'Chữ ký NVVH: N. Thanh An')"><i class="fa-solid fa-pen-nib"></i> Ký tên</button>
+                        <span class="text-xs text-success ml-1" id="preview_staff_1">✔ Đã ký</span>
+                      </td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">2</td>
+                      <td><input type="text" class="form-control form-control-sm" value="D. Q. Codi" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center staff-in" value="05:00" onchange="calcStaffDuration(this)" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center staff-out" value="07:00" onchange="calcStaffDuration(this)" /></td>
+                      <td class="text-center font-mono text-cyan staff-dur">2h 00m</td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('staff_2', 'Chữ ký NVVH: D. Q. Codi')"><i class="fa-solid fa-pen-nib"></i> Ký tên</button>
+                        <span class="text-xs text-success ml-1" id="preview_staff_2">✔ Đã ký</span>
+                      </td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">3</td>
+                      <td><input type="text" class="form-control form-control-sm" value="N. N. Nguyên" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center staff-in" value="06:50" onchange="calcStaffDuration(this)" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center staff-out" value="15:00" onchange="calcStaffDuration(this)" /></td>
+                      <td class="text-center font-mono text-cyan staff-dur">8h 10m</td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('staff_3', 'Chữ ký NVVH: N. N. Nguyên')"><i class="fa-solid fa-pen-nib"></i> Ký tên</button>
+                        <span class="text-xs text-success ml-1" id="preview_staff_3">✔ Đã ký</span>
+                      </td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">4</td>
+                      <td><input type="text" class="form-control form-control-sm" value="Huỳnh Tấn Quốc" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center staff-in" value="16:30" onchange="calcStaffDuration(this)" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center staff-out" value="22:50" onchange="calcStaffDuration(this)" /></td>
+                      <td class="text-center font-mono text-cyan staff-dur">6h 20m</td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('staff_4', 'Chữ ký NVVH: Huỳnh Tấn Quốc')"><i class="fa-solid fa-pen-nib"></i> Ký tên</button>
+                        <span class="text-xs text-success ml-1" id="preview_staff_4">✔ Đã ký</span>
+                      </td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+
+            <!-- PHẦN II: BẢNG THÔNG SỐ KỸ THUẬT ĐO THEO 3 MỐC THỜI GIAN -->
+            <section class="section-card glass-panel" id="sec-tech-metrics">
+              <div class="section-header">
+                <div class="sec-title-group">
+                  <span class="sec-num">PHẦN II</span>
+                  <h3 class="sec-title">Bảng Thông Số Kỹ Thuật Đo Theo 3 Mốc Thời Gian</h3>
+                </div>
+                <div class="legend-group">
+                  <span class="text-xs text-muted"><i class="fa-solid fa-clock"></i> Mốc ghi nhận: Đầu ngày (07:00), 10:00, 15:00</span>
+                </div>
+              </div>
+
+              <!-- Nhóm 1 -->
+              <div class="table-subheading">
+                <i class="fa-solid fa-bolt"></i> Nhóm 1: Điện áp, Thời tiết & Tải trọng
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;" class="text-center">STT</th>
+                      <th>Tên thông số đo</th>
+                      <th style="width: 100px;" class="text-center">Đơn vị</th>
+                      <th style="width: 200px;" class="text-center highlight-col">Đầu ngày (07:00)</th>
+                      <th style="width: 200px;" class="text-center">10:00</th>
+                      <th style="width: 200px;" class="text-center">15:00</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="text-center">1</td>
+                      <td class="font-medium">Điện áp DC hệ thống 01</td>
+                      <td class="text-center text-muted">V</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="220.4" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="221.0" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="219.8" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">2</td>
+                      <td class="font-medium">Dòng sạc ắc quy</td>
+                      <td class="text-center text-muted">A</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="12.5" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="11.8" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="12.0" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">3</td>
+                      <td class="font-medium">Điện áp AC</td>
+                      <td class="text-center text-muted">V</td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="382" /></td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="380" /></td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="385" /></td>
+                    </tr>
+                    <tr class="highlight-row">
+                      <td class="text-center">4</td>
+                      <td class="font-medium"><i class="fa-solid fa-wind text-info"></i> Tốc độ gió (max) Trụ 8</td>
+                      <td class="text-center text-muted">m/s</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="6.5" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="8.2" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="10.5" /></td>
+                    </tr>
+                    <tr class="highlight-row">
+                      <td class="text-center">5</td>
+                      <td class="font-medium"><i class="fa-solid fa-wind text-info"></i> Tốc độ gió (max) Trụ 12</td>
+                      <td class="text-center text-muted">m/s</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="7.0" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="9.1" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="15.2" /></td>
+                    </tr>
+                    <tr class="highlight-row">
+                      <td class="text-center">6</td>
+                      <td class="font-medium"><i class="fa-solid fa-wind text-info"></i> Tốc độ gió (max) Trụ 16</td>
+                      <td class="text-center text-muted">m/s</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="8.4" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="11.0" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="12.3" /></td>
+                    </tr>
+                    <tr class="highlight-row">
+                      <td class="text-center">7</td>
+                      <td class="font-medium"><i class="fa-solid fa-wind text-info"></i> Tốc độ gió (max) Trụ 19</td>
+                      <td class="text-center text-muted">m/s</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="9.2" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="12.5" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="13.1" /></td>
+                    </tr>
+                    <tr class="highlight-row">
+                      <td class="text-center">8</td>
+                      <td class="font-medium"><i class="fa-solid fa-wind text-info"></i> Tốc độ gió (max) Trụ 23</td>
+                      <td class="text-center text-muted">m/s</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="10.1" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="13.8" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table wind-input" value="13.5" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">9</td>
+                      <td class="font-medium">Số cabin trên cáp (Đầu ngày / Cuối ngày)</td>
+                      <td class="text-center text-muted">Cabin</td>
+                      <td><input type="number" class="form-control form-control-table" value="152" /></td>
+                      <td class="text-center text-muted">-</td>
+                      <td><input type="number" class="form-control form-control-table" value="152" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">10</td>
+                      <td class="font-medium">Nhiệt độ môi trường (Đầu ngày)</td>
+                      <td class="text-center text-muted">°C</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="20.5" /></td>
+                      <td class="text-center text-muted">-</td>
+                      <td class="text-center text-muted">-</td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">11</td>
+                      <td class="font-medium">Độ ẩm môi trường (Đầu ngày)</td>
+                      <td class="text-center text-muted">%</td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="85" /></td>
+                      <td class="text-center text-muted">-</td>
+                      <td class="text-center text-muted">-</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Nhóm 2 -->
+              <div class="table-subheading mt-4">
+                <i class="fa-solid fa-gears"></i> Nhóm 2: Động cơ, Hộp số & Hệ thống Phanh
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;" class="text-center">STT</th>
+                      <th>Tên thông số đo</th>
+                      <th style="width: 100px;" class="text-center">Đơn vị</th>
+                      <th style="width: 200px;" class="text-center highlight-col">Đầu ngày (07:00)</th>
+                      <th style="width: 200px;" class="text-center">10:00</th>
+                      <th style="width: 200px;" class="text-center">15:00</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="text-center">1</td>
+                      <td class="font-medium">Nhiệt độ Mô tơ 1</td>
+                      <td class="text-center text-muted">°C</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="45.2" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="58.6" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="64.1" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">2</td>
+                      <td class="font-medium">Nhiệt độ Mô tơ 2</td>
+                      <td class="text-center text-muted">°C</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="46.0" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="59.0" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="65.3" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">3</td>
+                      <td class="font-medium">Nhiệt độ Mô tơ 3</td>
+                      <td class="text-center text-muted">°C</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="44.8" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="57.5" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="63.9" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">4</td>
+                      <td class="font-medium">Nhiệt độ Mô tơ 4</td>
+                      <td class="text-center text-muted">°C</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="45.5" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="58.2" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="64.8" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">5</td>
+                      <td class="font-medium">Nhiệt độ Hộp số</td>
+                      <td class="text-center text-muted">°C</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="52.0" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="61.5" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table" value="67.2" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">6</td>
+                      <td class="font-medium">Momen Tandem 1 : M1 + M2</td>
+                      <td class="text-center text-muted">%</td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="48" /></td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="54" /></td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="56" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">7</td>
+                      <td class="font-medium">Momen Tandem 2 : M3 + M4</td>
+                      <td class="text-center text-muted">%</td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="49" /></td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="55" /></td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="57" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">8</td>
+                      <td class="font-medium">Vị trí đối trọng</td>
+                      <td class="text-center text-muted">m</td>
+                      <td><input type="number" step="0.01" class="form-control form-control-table" value="3.42" /></td>
+                      <td><input type="number" step="0.01" class="form-control form-control-table" value="3.45" /></td>
+                      <td><input type="number" step="0.01" class="form-control form-control-table" value="3.44" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">9</td>
+                      <td class="font-medium">Áp lực phanh SB (Service Brake)</td>
+                      <td class="text-center text-muted">Bar</td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="115" /></td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="114" /></td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="115" /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">10</td>
+                      <td class="font-medium">Áp lực phanh EB (Emergency Brake)</td>
+                      <td class="text-center text-muted">Bar</td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="142" /></td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="140" /></td>
+                      <td><input type="number" step="1" class="form-control form-control-table" value="141" /></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+
+            <!-- PHẦN III: CHECKLIST THIẾT BỊ & KIỂM TRA ÂM THANH CABIN -->
+            <section class="section-card glass-panel" id="sec-checklist">
+              <div class="section-header">
+                <div class="sec-title-group">
+                  <span class="sec-num">PHẦN III</span>
+                  <h3 class="sec-title">Checklist Kiểm Tra Thiết Bị & Âm Thanh Cabin</h3>
+                </div>
+                <div class="checklist-summary">
+                  <span>Tiến độ: <strong class="text-success" id="chkProgress">8/8 Mục Đạt</strong></span>
+                </div>
+              </div>
+
+              <!-- 8 HẠNG MỤC CHECKLIST -->
+              <div class="checklist-container" id="checklistWrapper">
+                <div class="checklist-item-row" data-id="1">
+                  <div class="chk-info">
+                    <span class="chk-num">01</span>
+                    <div>
+                      <div class="chk-title">Thông gió: Quạt hút, máy lạnh phòng máy/ga</div>
+                      <div class="chk-sub text-muted">Tần suất: Hàng ngày | Quy chuẩn: Hoạt động liên tục, nhiệt độ phòng &lt; 28°C</div>
+                    </div>
+                  </div>
+                  <div class="chk-actions">
+                    <div class="status-toggle-group">
+                      <button type="button" class="btn-toggle active-pass" onclick="setChecklistStatus(this, 'pass')"><i class="fa-solid fa-check"></i> Đạt</button>
+                      <button type="button" class="btn-toggle" onclick="setChecklistStatus(this, 'fail')"><i class="fa-solid fa-xmark"></i> Không Đạt</button>
+                    </div>
+                  </div>
+                  <div class="chk-note-field hidden">
+                    <input type="text" class="form-control form-control-sm" placeholder="Nhập mô tả lỗi phát hiện..." />
+                    <button class="btn btn-xs btn-outline" onclick="triggerPhotoUpload(this)"><i class="fa-solid fa-camera"></i> Đính kèm ảnh</button>
+                  </div>
+                </div>
+
+                <div class="checklist-item-row" data-id="2">
+                  <div class="chk-info">
+                    <span class="chk-num">02</span>
+                    <div>
+                      <div class="chk-title">Tín hiệu liên lạc: Giữa 2 nhà ga (điện thoại cáp...)</div>
+                      <div class="chk-sub text-muted">Tần suất: Hàng ngày | Âm thanh rõ, không rè nhiễu</div>
+                    </div>
+                  </div>
+                  <div class="chk-actions">
+                    <div class="status-toggle-group">
+                      <button type="button" class="btn-toggle active-pass" onclick="setChecklistStatus(this, 'pass')"><i class="fa-solid fa-check"></i> Đạt</button>
+                      <button type="button" class="btn-toggle" onclick="setChecklistStatus(this, 'fail')"><i class="fa-solid fa-xmark"></i> Không Đạt</button>
+                    </div>
+                  </div>
+                  <div class="chk-note-field hidden">
+                    <input type="text" class="form-control form-control-sm" placeholder="Nhập mô tả lỗi phát hiện..." />
+                    <button class="btn btn-xs btn-outline" onclick="triggerPhotoUpload(this)"><i class="fa-solid fa-camera"></i> Đính kèm ảnh</button>
+                  </div>
+                </div>
+
+                <div class="checklist-item-row" data-id="3">
+                  <div class="chk-info">
+                    <span class="chk-num">03</span>
+                    <div>
+                      <div class="chk-title">Máy phát điện dự phòng: Nổ kiểm tra, nhiên liệu, nhớt</div>
+                      <div class="chk-sub text-muted">Tần suất: Định kỳ Thứ 4 & Thứ 7 | Mức dầu &gt; 80%</div>
+                    </div>
+                  </div>
+                  <div class="chk-actions">
+                    <div class="status-toggle-group">
+                      <button type="button" class="btn-toggle active-pass" onclick="setChecklistStatus(this, 'pass')"><i class="fa-solid fa-check"></i> Đạt</button>
+                      <button type="button" class="btn-toggle" onclick="setChecklistStatus(this, 'fail')"><i class="fa-solid fa-xmark"></i> Không Đạt</button>
+                    </div>
+                  </div>
+                  <div class="chk-note-field hidden">
+                    <input type="text" class="form-control form-control-sm" placeholder="Nhập mô tả lỗi phát hiện..." />
+                    <button class="btn btn-xs btn-outline" onclick="triggerPhotoUpload(this)"><i class="fa-solid fa-camera"></i> Đính kèm ảnh</button>
+                  </div>
+                </div>
+
+                <div class="checklist-item-row" data-id="4">
+                  <div class="chk-info">
+                    <span class="chk-num">04</span>
+                    <div>
+                      <div class="chk-title">Động cơ cứu hộ: Nổ kiểm tra, ắc quy, nước làm mát, dây đai</div>
+                      <div class="chk-sub text-muted">Tần suất: Định kỳ Thứ 4 & Thứ 7 | Nổ thử 5 phút</div>
+                    </div>
+                  </div>
+                  <div class="chk-actions">
+                    <div class="status-toggle-group">
+                      <button type="button" class="btn-toggle active-pass" onclick="setChecklistStatus(this, 'pass')"><i class="fa-solid fa-check"></i> Đạt</button>
+                      <button type="button" class="btn-toggle" onclick="setChecklistStatus(this, 'fail')"><i class="fa-solid fa-xmark"></i> Không Đạt</button>
+                    </div>
+                  </div>
+                  <div class="chk-note-field hidden">
+                    <input type="text" class="form-control form-control-sm" placeholder="Nhập mô tả lỗi phát hiện..." />
+                    <button class="btn btn-xs btn-outline" onclick="triggerPhotoUpload(this)"><i class="fa-solid fa-camera"></i> Đính kèm ảnh</button>
+                  </div>
+                </div>
+
+                <div class="checklist-item-row" data-id="5">
+                  <div class="chk-info">
+                    <span class="chk-num">05</span>
+                    <div>
+                      <div class="chk-title">Bộ đàm liên lạc: Sóng, pin, âm thanh</div>
+                      <div class="chk-sub text-muted">Tần suất: Hàng ngày | Kiểm tra 100% máy trực</div>
+                    </div>
+                  </div>
+                  <div class="chk-actions">
+                    <div class="status-toggle-group">
+                      <button type="button" class="btn-toggle active-pass" onclick="setChecklistStatus(this, 'pass')"><i class="fa-solid fa-check"></i> Đạt</button>
+                      <button type="button" class="btn-toggle" onclick="setChecklistStatus(this, 'fail')"><i class="fa-solid fa-xmark"></i> Không Đạt</button>
+                    </div>
+                  </div>
+                  <div class="chk-note-field hidden">
+                    <input type="text" class="form-control form-control-sm" placeholder="Nhập mô tả lỗi phát hiện..." />
+                    <button class="btn btn-xs btn-outline" onclick="triggerPhotoUpload(this)"><i class="fa-solid fa-camera"></i> Đính kèm ảnh</button>
+                  </div>
+                </div>
+
+                <div class="checklist-item-row" data-id="6">
+                  <div class="chk-info">
+                    <span class="chk-num">06</span>
+                    <div>
+                      <div class="chk-title">Phần mềm phát thông báo: Âm thanh / Ánh sáng cabin</div>
+                      <div class="chk-sub text-muted">Tần suất: Hàng ngày | Hệ thống PA hoạt động thông suốt</div>
+                    </div>
+                  </div>
+                  <div class="chk-actions">
+                    <div class="status-toggle-group">
+                      <button type="button" class="btn-toggle active-pass" onclick="setChecklistStatus(this, 'pass')"><i class="fa-solid fa-check"></i> Đạt</button>
+                      <button type="button" class="btn-toggle" onclick="setChecklistStatus(this, 'fail')"><i class="fa-solid fa-xmark"></i> Không Đạt</button>
+                    </div>
+                  </div>
+                  <div class="chk-note-field hidden">
+                    <input type="text" class="form-control form-control-sm" placeholder="Nhập mô tả lỗi phát hiện..." />
+                    <button class="btn btn-xs btn-outline" onclick="triggerPhotoUpload(this)"><i class="fa-solid fa-camera"></i> Đính kèm ảnh</button>
+                  </div>
+                </div>
+
+                <div class="checklist-item-row" data-id="7">
+                  <div class="chk-info">
+                    <span class="chk-num">07</span>
+                    <div>
+                      <div class="chk-title">Điện thoại bàn nội bộ: Hoạt động đàm thoại</div>
+                      <div class="chk-sub text-muted">Tần suất: Hàng ngày | Đầy đủ máy tại bàn điều khiển</div>
+                    </div>
+                  </div>
+                  <div class="chk-actions">
+                    <div class="status-toggle-group">
+                      <button type="button" class="btn-toggle active-pass" onclick="setChecklistStatus(this, 'pass')"><i class="fa-solid fa-check"></i> Đạt</button>
+                      <button type="button" class="btn-toggle" onclick="setChecklistStatus(this, 'fail')"><i class="fa-solid fa-xmark"></i> Không Đạt</button>
+                    </div>
+                  </div>
+                  <div class="chk-note-field hidden">
+                    <input type="text" class="form-control form-control-sm" placeholder="Nhập mô tả lỗi phát hiện..." />
+                    <button class="btn btn-xs btn-outline" onclick="triggerPhotoUpload(this)"><i class="fa-solid fa-camera"></i> Đính kèm ảnh</button>
+                  </div>
+                </div>
+
+                <div class="checklist-item-row" data-id="8">
+                  <div class="chk-info">
+                    <span class="chk-num">08</span>
+                    <div>
+                      <div class="chk-title">Tình trạng ray đưa cabin ra/vào kho: Bulong, khớp nối</div>
+                      <div class="chk-sub text-muted">Tần suất: Hàng ngày | Ray dẫn hướng trơn tru, không cấn kẹt</div>
+                    </div>
+                  </div>
+                  <div class="chk-actions">
+                    <div class="status-toggle-group">
+                      <button type="button" class="btn-toggle active-pass" onclick="setChecklistStatus(this, 'pass')"><i class="fa-solid fa-check"></i> Đạt</button>
+                      <button type="button" class="btn-toggle" onclick="setChecklistStatus(this, 'fail')"><i class="fa-solid fa-xmark"></i> Không Đạt</button>
+                    </div>
+                  </div>
+                  <div class="chk-note-field hidden">
+                    <input type="text" class="form-control form-control-sm" placeholder="Nhập mô tả lỗi phát hiện..." />
+                    <button class="btn btn-xs btn-outline" onclick="triggerPhotoUpload(this)"><i class="fa-solid fa-camera"></i> Đính kèm ảnh</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KIỂM TRA ÂM THANH CABIN (MỤC MỚI TỪ SỔ THỰC TẾ) -->
+              <div class="table-subheading mt-4">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                  <span><i class="fa-solid fa-volume-xmark text-warning"></i> Kiểm Tra Âm Thanh Cabin</span>
+                  <button type="button" class="btn btn-xs btn-secondary" onclick="addSoundCheckRow()">
+                    <i class="fa-solid fa-plus"></i> Thêm đợt kiểm tra
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 60px;" class="text-center">STT</th>
+                      <th>Danh sách Cabin không phát âm thanh</th>
+                      <th style="width: 140px;" class="text-center">Tổng số Cabin lỗi</th>
+                      <th style="width: 180px;" class="text-center">Ký xác nhận</th>
+                      <th style="width: 60px;" class="text-center">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="soundCheckTableBody">
+                    <tr>
+                      <td class="text-center">1</td>
+                      <td>
+                        <input type="text" class="form-control form-control-sm" value="49, 128, 4, 40, 88, 79" placeholder="Ví dụ: 49, 128, 4, 40, 88, 79..." oninput="calcSoundCabinTotal(this)" />
+                      </td>
+                      <td class="text-center font-bold text-warning sound-total-cell">6 Cabin</td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('sound_1', 'Chữ ký kiểm tra âm thanh')"><i class="fa-solid fa-pen-nib"></i> Ký tên</button>
+                        <span class="text-xs text-success ml-1" id="preview_sound_1">✔ Đã ký</span>
+                      </td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+
+            <!-- PHẦN IV: CHỨC NĂNG MẠCH AN TOÀN (SAFETY CIRCUITS) -->
+            <section class="section-card glass-panel" id="sec-safety-circuits">
+              <div class="section-header">
+                <div class="sec-title-group">
+                  <span class="sec-num">PHẦN IV</span>
+                  <h3 class="sec-title">Chức Năng Mạch An Toàn (Safety Circuits)</h3>
+                </div>
+                <div class="day-indicator">
+                  <span class="text-muted">Lịch kiểm tra hôm nay:</span>
+                  <span class="badge-tag primary" id="currentDayBadge"><i class="fa-solid fa-calendar-check"></i> Chủ Nhật (Test STOP EB)</span>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 140px;">Thứ trong tuần</th>
+                      <th>Loại chức năng kiểm tra</th>
+                      <th style="width: 160px;" class="text-center">Khoảng cách dừng (m)</th>
+                      <th style="width: 160px;" class="text-center">Thời gian dừng (s)</th>
+                      <th style="width: 160px;" class="text-center">Gia tốc dừng (m/s²)</th>
+                      <th style="width: 160px;" class="text-center">Tốc độ cáp (m/s)</th>
+                      <th style="width: 160px;" class="text-center">Trạng thái đánh giá</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="faded-row">
+                      <td class="font-medium">Thứ 2, 3, 4</td>
+                      <td><code>STOP</code> (Dừng vận hành thường)</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center" placeholder="18.5" disabled /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center" placeholder="6.2" disabled /></td>
+                      <td><input type="number" step="0.01" class="form-control form-control-table text-center" placeholder="0.85" disabled /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center" placeholder="5.0" disabled /></td>
+                      <td class="text-center"><span class="badge-status">-</span></td>
+                    </tr>
+                    <tr class="faded-row">
+                      <td class="font-medium">Thứ 5, 6</td>
+                      <td><code>EMERGENCY STOP</code> (Dừng khẩn cấp)</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center" placeholder="12.0" disabled /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center" placeholder="4.1" disabled /></td>
+                      <td><input type="number" step="0.01" class="form-control form-control-table text-center" placeholder="1.20" disabled /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center" placeholder="5.0" disabled /></td>
+                      <td class="text-center"><span class="badge-status">-</span></td>
+                    </tr>
+                    <tr class="faded-row">
+                      <td class="font-medium">Thứ 7</td>
+                      <td><code>STOP SB</code> (Phanh công tác Service Brake)</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center" placeholder="9.5" disabled /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center" placeholder="3.2" disabled /></td>
+                      <td><input type="number" step="0.01" class="form-control form-control-table text-center" placeholder="1.45" disabled /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center" placeholder="5.0" disabled /></td>
+                      <td class="text-center"><span class="badge-status">-</span></td>
+                    </tr>
+                    <!-- ACTIVE TODAY -->
+                    <tr class="active-safety-row">
+                      <td class="font-bold text-cyan"><i class="fa-solid fa-arrow-right"></i> Chủ Nhật</td>
+                      <td class="font-bold text-cyan"><code>STOP EB</code> (Phanh an toàn khẩn cấp)</td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center font-bold" value="8.4" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center font-bold" value="2.8" /></td>
+                      <td><input type="number" step="0.01" class="form-control form-control-table text-center font-bold" value="1.65" /></td>
+                      <td><input type="number" step="0.1" class="form-control form-control-table text-center font-bold" value="5.0" /></td>
+                      <td class="text-center">
+                        <select class="form-control form-control-table text-center text-success font-medium">
+                          <option value="normal" selected>Bình thường</option>
+                          <option value="abnormal">Bất thường</option>
+                        </select>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+
+            <!-- PHẦN V: THEO DÕI THỜI GIAN VẬN HÀNH ĐÓN KHÁCH (THÊM CHUYẾN LINH HOẠT) -->
+            <section class="section-card glass-panel" id="sec-trips">
+              <div class="section-header">
+                <div class="sec-title-group">
+                  <span class="sec-num">PHẦN V</span>
+                  <h3 class="sec-title">Theo Dõi Thời Gian Vận Hành Đón Khách</h3>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <div class="total-runtime-box">
+                    <span class="label text-muted">Tổng thời gian chạy:</span>
+                    <span class="runtime-value text-cyan" id="totalRuntimeDisplay">04 giờ 00 phút</span>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="addNewTripCard()">
+                    <i class="fa-solid fa-plus"></i> Thêm chuyến
+                  </button>
+                </div>
+              </div>
+
+              <!-- DYNAMIC TRIPS CONTAINER -->
+              <div class="trips-grid" id="tripsGrid">
+                <!-- Javascript will render dynamic trip cards -->
+              </div>
+
+              <!-- GHI CHÚ VẬN HÀNH ĐÓN KHÁCH -->
+              <div class="form-group mt-3">
+                <label class="form-label"><i class="fa-regular fa-comment-dots"></i> Ghi chú vận hành đón khách:</label>
+                <textarea class="form-control" rows="2" placeholder="Nhập tình hình đón khách, mật độ khách tại các ga hoặc chỉ đạo liên quan..."></textarea>
+              </div>
+            </section>
+
+
+            <!-- PHẦN VI: THEO DÕI LỰC KẸP CÁP (GRIP FORCE) -->
+            <section class="section-card glass-panel" id="sec-grip-force">
+              <div class="section-header">
+                <div class="sec-title-group">
+                  <span class="sec-num">PHẦN VI</span>
+                  <h3 class="sec-title">Theo Dõi Lực Kẹp Cáp (Grip Force Sensor)</h3>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="addGripRow()">
+                  <i class="fa-solid fa-plus"></i> Thêm dòng Cabin
+                </button>
+              </div>
+
+              <!-- GUIDANCE NOTE BOX -->
+              <div class="grip-note-box">
+                <i class="fa-solid fa-circle-info text-cyan"></i>
+                <div class="text-xs">
+                  <strong>Quy định số lượng kiểm tra lực kẹp cáp:</strong>
+                  <ul style="margin: 4px 0 0 16px; line-height: 1.6;">
+                    <li><strong>Ngày thường trong tuần:</strong> Kiểm tra <strong>20 Cabin ngẫu nhiên</strong>.</li>
+                    <li><strong>Ngày cuối tuần / Lễ tết:</strong> Kiểm tra <strong>Tất cả các Cabin trên tuyến</strong> (Cabin #01 đến #160).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="table-responsive" style="max-height: 380px; overflow-y: auto;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 140px;" class="text-center">STT Cabin</th>
+                      <th style="width: 320px;" class="text-center">Lực kẹp Sensor 1 (kN)</th>
+                      <th style="width: 320px;" class="text-center">Lực kẹp Sensor 2 (kN)</th>
+                      <th style="width: 80px;" class="text-center">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gripTableBody">
+                    <!-- Javascript populates rows -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+
+            <!-- PHẦN VII: GHI NHẬN SỰ CỐ, TẠM NGỪNG & SỬA CHỮA (TÍCH HỢP ĐẦY ĐỦ TỪ SỔ THỰC TẾ) -->
+            <section class="section-card glass-panel" id="sec-incidents">
+              <div class="section-header">
+                <div class="sec-title-group">
+                  <span class="sec-num">PHẦN VII</span>
+                  <h3 class="sec-title">Sự Cố, Tạm Ngừng Vận Hành & Yêu Cầu Sửa Chữa</h3>
+                </div>
+              </div>
+
+              <!-- 1. CÁC LỖI XẢY RA TRONG NGÀY -->
+              <div class="table-subheading mt-2">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                  <span><i class="fa-solid fa-triangle-exclamation text-danger"></i> 1. Các Lỗi Xảy Ra Trong Ngày</span>
+                  <button type="button" class="btn btn-xs btn-secondary" onclick="addDailyFaultRow()">
+                    <i class="fa-solid fa-plus"></i> Thêm lỗi
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive mb-4">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;" class="text-center">STT</th>
+                      <th style="width: 160px;">Tên lỗi</th>
+                      <th>Nội dung xử lý</th>
+                      <th style="width: 130px;" class="text-center">Thời Gian</th>
+                      <th style="width: 150px;" class="text-center">Ký tên</th>
+                      <th style="width: 60px;" class="text-center">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dailyFaultsTableBody">
+                    <tr>
+                      <td class="text-center">1</td>
+                      <td><input type="text" class="form-control form-control-sm font-bold text-danger" value="RPD" /></td>
+                      <td><input type="text" class="form-control form-control-sm" value="RPD chạy lệch... Bị giật RPD" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center" value="05:45" /></td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('fault_1', 'Chữ ký xử lý lỗi RPD')">Ký tên</button>
+                        <span class="text-xs text-success ml-1" id="preview_fault_1">✔ Đã ký</span>
+                      </td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center">2</td>
+                      <td><input type="text" class="form-control form-control-sm font-bold text-danger" value="Cảm biến kích hoạt" /></td>
+                      <td><input type="text" class="form-control form-control-sm" value="Kiểm tra, đẩy cần độ mở cửa ga, vệ sinh và chạy lại" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center" value="10:15" /></td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('fault_2', 'Chữ ký xử lý lỗi cửa ga')">Ký tên</button>
+                        <span class="text-xs text-success ml-1" id="preview_fault_2">✔ Đã ký</span>
+                      </td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- 2. TẠM NGỪNG LIÊN QUAN ĐẾN BẢO TRÌ (BT) -->
+              <div class="table-subheading mt-3">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                  <span><i class="fa-solid fa-wrench text-warning"></i> 2. Tạm Ngừng Liên Quan Đến Bảo Trì (BT)</span>
+                  <button type="button" class="btn btn-xs btn-secondary" onclick="addMaintenanceHaltRow()">
+                    <i class="fa-solid fa-plus"></i> Thêm lần tạm ngừng BT
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive mb-4">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 70px;" class="text-center">Lần</th>
+                      <th style="width: 140px;" class="text-center">Giải tỏa khách?</th>
+                      <th>Lỗi phát sinh</th>
+                      <th>Biện pháp khắc phục</th>
+                      <th style="width: 100px;" class="text-center">Dừng</th>
+                      <th style="width: 160px;" class="text-center">Sửa chữa (B.đầu - K.thúc)</th>
+                      <th style="width: 100px;" class="text-center">HĐ lại</th>
+                      <th style="width: 120px;" class="text-center">Ký NVBT</th>
+                      <th style="width: 50px;" class="text-center">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="maintHaltTableBody">
+                    <tr>
+                      <td class="text-center font-bold">1</td>
+                      <td class="text-center">
+                        <label><input type="radio" name="evac_1" value="yes"> Có</label>
+                        <label class="ml-2"><input type="radio" name="evac_1" value="no" checked> Không</label>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Nhập lỗi..." value="Bảo dưỡng định kỳ tra mỡ ray dẫn hướng" /></td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Biện pháp..." value="Kỹ thuật viên tra mỡ và kiểm tra bulong" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center" value="12:00" /></td>
+                      <td>
+                        <div style="display:flex; gap:4px; align-items:center;">
+                          <input type="time" class="form-control form-control-sm text-center" value="12:00" />
+                          <span>-</span>
+                          <input type="time" class="form-control form-control-sm text-center" value="12:30" />
+                        </div>
+                      </td>
+                      <td><input type="time" class="form-control form-control-sm text-center" value="12:30" /></td>
+                      <td class="text-center">
+                        <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('nvbt_1', 'Chữ ký NVBT')">Ký NVBT</button>
+                      </td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- 3. TẠM NGỪNG KHÔNG LIÊN QUAN ĐẾN BT VÀ/HOẶC SỰ CỐ BẤT THƯỜNG -->
+              <div class="table-subheading mt-3">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                  <span><i class="fa-solid fa-circle-exclamation text-cyan"></i> 3. Tạm Ngừng Không Liên Quan Đến BT / Khi Có Sự Cố</span>
+                  <button type="button" class="btn btn-xs btn-secondary" onclick="addNonBtHaltRow()">
+                    <i class="fa-solid fa-plus"></i> Thêm lần tạm ngừng
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive mb-4">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;" class="text-center">STT</th>
+                      <th style="width: 260px;">Nguyên nhân</th>
+                      <th style="width: 120px;" class="text-center">Bắt đầu</th>
+                      <th style="width: 120px;" class="text-center">Kết thúc</th>
+                      <th style="width: 140px;" class="text-center">Tổng cộng (Phút)</th>
+                      <th>Các sự việc bất thường khác</th>
+                      <th style="width: 50px;" class="text-center">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="nonBtHaltTableBody">
+                    <tr>
+                      <td class="text-center">1</td>
+                      <td><input type="text" class="form-control form-control-sm" value="Thời tiết gió giật Trụ 12 > 15 m/s" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center halt-start" value="15:10" onchange="calcNonBtDowntime(this)" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center halt-end" value="15:25" onchange="calcNonBtDowntime(this)" /></td>
+                      <td class="text-center font-mono text-warning halt-dur">15 phút</td>
+                      <td><input type="text" class="form-control form-control-sm" value="Giảm tốc độ vận hành chờ gió ổn định &lt; 12 m/s" /></td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- 4. YÊU CẦU, CHỈ ĐẠO TỪ LÃNH ĐẠO – VẬN HÀNH KHÁCH LÀNG PHÁP -->
+              <div class="table-subheading mt-3">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                  <span><i class="fa-solid fa-user-tie text-cyan"></i> 4. Yêu Cầu, Chỉ Đạo Từ Lãnh Đạo – Vận Hành Khách Làng Pháp</span>
+                  <button type="button" class="btn btn-xs btn-secondary" onclick="addLeaderDirectiveRow()">
+                    <i class="fa-solid fa-plus"></i> Thêm chỉ đạo Lãnh đạo
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive mb-4">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;" class="text-center">STT</th>
+                      <th>Nội dung vận hành cáp theo chỉ đạo</th>
+                      <th style="width: 160px;" class="text-center">Thời gian bắt đầu</th>
+                      <th style="width: 160px;" class="text-center">Thời gian kết thúc</th>
+                      <th style="width: 50px;" class="text-center">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leaderDirectivesTableBody">
+                    <tr>
+                      <td class="text-center">1</td>
+                      <td><input type="text" class="form-control form-control-sm" value="Vận hành tăng cường 100% công suất đón khách sau show diễn Làng Pháp" placeholder="Nhập nội dung chỉ đạo vận hành..." /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center" value="18:30" /></td>
+                      <td><input type="time" class="form-control form-control-sm text-center" value="20:30" /></td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- 5. YÊU CẦU SỬA CHỮA PHÁT SINH -->
+              <div class="table-subheading mt-3">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                  <span><i class="fa-solid fa-screwdriver-wrench text-warning"></i> 5. Yêu Cầu Sửa Chữa (Gửi Bộ Phận Bảo Trì)</span>
+                  <button type="button" class="btn btn-xs btn-secondary" onclick="addRepairRequestRow()">
+                    <i class="fa-solid fa-plus"></i> Thêm yêu cầu sửa chữa
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive mb-4">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 50px;" class="text-center">STT</th>
+                      <th style="width: 220px;">Người báo cáo ban đầu</th>
+                      <th>Nội dung yêu cầu sửa chữa</th>
+                      <th style="width: 200px;">Thời hạn hoàn thành</th>
+                      <th style="width: 50px;" class="text-center">Xóa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="repairRequestsTableBody">
+                    <tr>
+                      <td class="text-center">1</td>
+                      <td><input type="text" class="form-control form-control-sm" value="Nguyễn Văn A (Trưởng ca)" /></td>
+                      <td><input type="text" class="form-control form-control-sm" value="Kiểm tra thay thế cụm tiếp điểm cảm biến cửa ga số 4" placeholder="Nhập nội dung cần sửa..." /></td>
+                      <td><input type="text" class="form-control form-control-sm" value="Trước ca sáng 24/08/2026" placeholder="Thời hạn..." /></td>
+                      <td class="text-center"><button type="button" class="btn-icon-danger" onclick="this.closest('tr').remove()"><i class="fa-solid fa-trash-can"></i></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+
+            <!-- PHẦN VIII: TỔNG KẾT THỜI GIAN & PHÊ DUYỆT CHỐT SỔ -->
+            <section class="section-card glass-panel" id="sec-summary-approval">
+              <div class="section-header">
+                <div class="sec-title-group">
+                  <span class="sec-num">PHẦN VIII</span>
+                  <h3 class="sec-title">Tổng Kết Thời Gian Vận Hành & Phê Duyệt Chốt Sổ</h3>
+                </div>
+              </div>
+
+              <div class="summary-approval-grid">
+                
+                <!-- BẢNG TỔNG THỜI GIAN THEO FORM SỔ GỐC -->
+                <div class="table-responsive">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Hạng mục tổng kết thời gian</th>
+                        <th style="width: 180px;" class="text-center">Số giờ / Số phút</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="font-medium">1. Số giờ ngừng (Bảo trì - BT)</td>
+                        <td class="text-center font-mono font-bold text-warning">0 giờ 30 phút</td>
+                      </tr>
+                      <tr>
+                        <td class="font-medium">2. Số giờ ngừng (Vận hành - VH)</td>
+                        <td class="text-center font-mono font-bold text-danger">0 giờ 15 phút</td>
+                      </tr>
+                      <tr>
+                        <td class="font-medium">3. Số giờ ngừng (Lý do khác: Thời tiết, Khách...)</td>
+                        <td class="text-center font-mono font-bold text-info">0 giờ 15 phút</td>
+                      </tr>
+                      <tr class="active-safety-row">
+                        <td class="font-bold text-cyan">4. TỔNG THỜI GIAN HOẠT ĐỘNG THỰC TẾ TRONG NGÀY</td>
+                        <td class="text-center font-mono font-bold text-cyan" style="font-size: 15px;">13 giờ 49 phút</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- KHỐI CHỮ KÝ PHÊ DUYỆT 2 BÊN -->
+                <div class="dual-signature-box">
+                  
+                  <!-- BÊN NV VẬN HÀNH -->
+                  <div class="sig-card">
+                    <div class="sig-card-header">
+                      <span class="sig-tag nvvh"><i class="fa-solid fa-user-pen"></i> NHÂN VIÊN VẬN HÀNH (NVVH)</span>
+                    </div>
+                    <div class="form-group mb-2">
+                      <label class="form-label-sm">Họ và tên NVVH đại diện:</label>
+                      <input type="text" class="form-control form-control-sm" value="Nguyễn Văn A" />
+                    </div>
+                    <div class="signature-slot-box">
+                      <div class="sig-preview-box" id="preview_final_nvvh">
+                        <span class="text-xs text-success">✔ Đã ký điện tử (23/08/2026 22:30)</span>
+                      </div>
+                      <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('final_nvvh', 'Chữ ký Đại diện NVVH')">
+                        <i class="fa-solid fa-pen-nib"></i> Ký tên NVVH
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- BÊN QUẢN LÝ / GIÁM SÁT / TỔ TRƯỞNG -->
+                  <div class="sig-card">
+                    <div class="sig-card-header">
+                      <span class="sig-tag tbp"><i class="fa-solid fa-stamp"></i> TỔ TRƯỞNG / GIÁM SÁT / TRƯỞNG BỘ PHẬN (TT/GS/TBP)</span>
+                    </div>
+                    <div class="form-group mb-2">
+                      <label class="form-label-sm">Họ và tên TT/GS/TBP:</label>
+                      <input type="text" class="form-control form-control-sm" value="Phan Thanh Tùng" />
+                    </div>
+                    <div class="signature-slot-box">
+                      <div class="sig-preview-box" id="preview_final_tbp">
+                        <span class="text-xs text-muted">Chờ duyệt chốt sổ</span>
+                      </div>
+                      <button type="button" class="btn btn-xs btn-primary" onclick="openSignatureModal('final_tbp', 'Chữ ký Phê Duyệt của TT/GS/TBP')">
+                        <i class="fa-solid fa-stamp"></i> Phê Duyệt & Đóng Dấu
+                      </button>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </section>
+
+            <!-- SUBMIT & FOOTER ACTIONS -->
+            <div class="form-submit-panel glass-panel">
+              <div class="submit-left">
+                <i class="fa-solid fa-shield-halved text-cyan"></i>
+                <div>
+                  <div class="font-medium">Xác nhận tính chính xác của dữ liệu ca trực</div>
+                  <div class="text-xs text-muted">Dữ liệu sau khi chốt sẽ được đồng bộ lên máy chủ điều hành và không thể tùy ý chỉnh sửa nếu chưa có chữ ký duyệt của Trưởng bộ phận.</div>
+                </div>
+              </div>
+              <div class="submit-right">
+                <button type="button" class="btn btn-secondary" onclick="saveDraft()"><i class="fa-regular fa-floppy-disk"></i> Lưu bản nháp</button>
+                <button type="button" class="btn btn-primary" onclick="submitShiftForm()"><i class="fa-solid fa-check-double"></i> Chốt sổ & Gửi ký duyệt</button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+
+        <!-- ================= TAB 2: CHECKLIST MỞ / ĐÓNG CỬA CÁP ================= -->
+        <div class="tab-content" id="tab-checklists">
+          
+          <!-- SUB-TOGGLE SWITCH -->
+          <div class="sub-tab-selector-bar mb-3">
+            <button type="button" class="sub-tab-btn active" id="subTabOpenBtn" onclick="switchChecklistSubTab('opening')">
+              <i class="fa-solid fa-sun text-warning"></i>
+              <span>Checklist Mở Cửa Cáp (Đầu ca - BNC-RO-DOC-001)</span>
+            </button>
+            <button type="button" class="sub-tab-btn" id="subTabCloseBtn" onclick="switchChecklistSubTab('closing')">
+              <i class="fa-solid fa-moon text-info"></i>
+              <span>Checklist Đóng Cửa Cáp (Cuối ca - BNC-RO-DCC-001)</span>
+            </button>
+          </div>
+
+          <!-- PANE 1: SYSTEM DAILY OPENING CHECKLIST -->
+          <div class="checklist-sub-pane active" id="pane-opening">
+            <div class="section-card glass-panel">
+              
+              <div class="checklist-official-header">
+                <div class="official-brand">
+                  <div class="brand-title">SUN WORLD BA NA HILLS</div>
+                  <div class="doc-main-title">SYSTEM DAILY OPENING CHECKLIST</div>
+                  <div class="doc-sub-title">DANH MỤC KIỂM TRA MỞ CỬA CÁP HÀNG NGÀY - BA NA CABLE CAR</div>
+                </div>
+                <div class="doc-meta-table">
+                  <div class="meta-row"><span>Mã biểu mẫu:</span> <strong>BNC-RO-DOC-001</strong></div>
+                  <div class="meta-row"><span>Hiệu đính // Rev:</span> <strong>1.1</strong></div>
+                  <div class="meta-row"><span>Ngày ban hành:</span> <strong>28 Dec '20</strong></div>
+                </div>
+              </div>
+
+              <!-- CODE RULE BANNER -->
+              <div class="code-rule-box mt-3 mb-3">
+                <div class="rule-title"><i class="fa-solid fa-circle-exclamation text-warning"></i> QUY ĐỊNH ĐÁNH MÃ KẾT QUẢ (DO NOT TICK, USE CODES):</div>
+                <div class="rule-pills">
+                  <span class="rule-pill pass"><strong>P</strong> = ĐẠT (PASSED)</span>
+                  <span class="rule-pill fail"><strong>F</strong> = KHÔNG ĐẠT [Không vận hành] (FAILED)</span>
+                  <span class="rule-pill monitor"><strong>S/M</strong> = ĐẠT NHƯNG CẦN GIÁM SÁT (SATISFIED BUT MONITOR)</span>
+                </div>
+              </div>
+
+              <!-- OPENING META FORM -->
+              <div class="form-grid-4 mb-4">
+                <div class="form-group">
+                  <label class="form-label-sm">Ngày (Date):</label>
+                  <input type="date" class="form-control form-control-sm" value="2026-08-23" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label-sm">Thời gian bắt đầu (Time start):</label>
+                  <input type="time" class="form-control form-control-sm text-center" id="openStart" value="06:30" onchange="calcOpeningDuration()" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label-sm">Thời gian kết thúc (Time end):</label>
+                  <input type="time" class="form-control form-control-sm text-center" id="openEnd" value="06:45" onchange="calcOpeningDuration()" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label-sm">Thời gian thực hiện (Time taken):</label>
+                  <div class="meter-result text-center" id="openTakenResult">15 phút</div>
+                </div>
+              </div>
+
+              <!-- OPENING CHECKLIST TABLE -->
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 60px;" class="text-center">STT</th>
+                      <th>Các mục kiểm tra (Item to be checked) - Song ngữ Việt / Anh</th>
+                      <th style="width: 150px;" class="text-center">Kết quả (Result)</th>
+                      <th style="width: 250px;">Lưu ý (Remark)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Nhóm 1 -->
+                    <tr class="table-category-row">
+                      <td colspan="4" class="font-bold text-cyan"><i class="fa-solid fa-door-open"></i> 1. Mở cửa – NVVH PĐK (Opening – Main Operator)</td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">1.1</td>
+                      <td>
+                        <div class="font-medium">Tài liệu hệ thống cáp (Nhật ký vận hành, SOP, Biên bản bàn giao thiết bị, check-list)</div>
+                        <div class="text-xs text-muted">System Documentation (Operation Log, SOP, Equipment Handover Record, Checklists)</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">1.2</td>
+                      <td>
+                        <div class="font-medium">Chìa khóa cáp (1 bộ)</div>
+                        <div class="text-xs text-muted">System Keys (1 set)</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">1.3</td>
+                      <td>
+                        <div class="font-medium">Thiết bị liên lạc: bộ đàm (1 bộ)</div>
+                        <div class="text-xs text-muted">Communication Equipment: Walkie Talkie (1 set)</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">1.4</td>
+                      <td>
+                        <div class="font-medium">KT-BT đã kiểm tra trước giờ mở cửa, kí và bàn giao BIÊN BẢN BÀN GIAO cho vận hành</div>
+                        <div class="text-xs text-muted">Maintenance opening inspection is carried out, signed and ready to be handed over to Operations</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+
+                    <!-- Nhóm 2 -->
+                    <tr class="table-category-row">
+                      <td colspan="4" class="font-bold text-cyan"><i class="fa-solid fa-users-viewfinder"></i> 2. Khu vực chung – NVVH Tải Khách (General System Area – Platform Operator)</td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">2.1</td>
+                      <td>
+                        <div class="font-medium">Tất cả các lối đi và hàng rào không có vật cản, không hư hại, sạch sẽ, an toàn và trong tình trạng tốt.</div>
+                        <div class="text-xs text-muted">All walkways and fences are free of obstructions and damage, clean, safe and in good condition.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+
+                    <!-- Nhóm 3 -->
+                    <tr class="table-category-row">
+                      <td colspan="4" class="font-bold text-cyan"><i class="fa-solid fa-tower-broadcast"></i> 3. Hệ thống cáp – NVVH PĐK (System – Main Operator)</td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">3.1</td>
+                      <td>
+                        <div class="font-medium">Thiết bị liên lạc hoạt động chính xác, trong tình trạng tốt và không bị hư hỏng: Hệ thống thông báo công cộng (1)</div>
+                        <div class="text-xs text-muted">Communication Equipment is functioning correctly, in good condition and free from damage: PA System (1)</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">3.2</td>
+                      <td>
+                        <div class="font-medium">Thiết bị xem CCTV đang hoạt động chính xác, trong tình trạng tốt và không bị hư hỏng: Camera's (1)</div>
+                        <div class="text-xs text-muted">CCTV Viewing Equipment is functioning correctly, in good condition and free from damage: Camera's (2)</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">3.3</td>
+                      <td>
+                        <div class="font-medium">Kiểm tra trực quan đảm bảo hệ thống hoạt động bình thường, trong tình trạng tốt và không bị hư hỏng.</div>
+                        <div class="text-xs text-muted">Visually inspect if the System is functioning correctly, in good condition and free from damage.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">3.4</td>
+                      <td>
+                        <div class="font-medium">Kiểm tra trực quan các băng ghế hoạt động bình thường, trong tình trạng tốt và không bị hư hỏng.</div>
+                        <div class="text-xs text-muted">Visually inspect if seats are functioning correctly, in good condition and free from damage.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">3.5</td>
+                      <td>
+                        <div class="font-medium">Kiểm tra trực quan không có vật cản trên đường chạy cabin.</div>
+                        <div class="text-xs text-muted">Visually check that there are no obstructions in the System path.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">3.6</td>
+                      <td>
+                        <div class="font-medium">Đi bộ vòng theo chu vi của Hệ thống cáp và kiểm tra trực quan trên khu vực ga và hệ thống cáp không có người, các cổng ra vào, cửa đã đóng.</div>
+                        <div class="text-xs text-muted">Walk around the perimeter of the System and visually check the Platform and System is free of all personnel, and that gates and doors are closed.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">3.7</td>
+                      <td>
+                        <div class="font-medium">Chu kỳ vận hành (1) không có Khách đã hoàn thành mà không có vấn đề hoặc bất thường.</div>
+                        <div class="text-xs text-muted">Test cycles (1) without guest completed without problems or abnormalities.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">3.8</td>
+                      <td>
+                        <div class="font-medium">Hoàn thành các tài liệu tại cáp và thông báo người giám sát cáp đã sẵn sàng đón Khách.</div>
+                        <div class="text-xs text-muted">Complete System Documentation and inform your supervisor the System is ready.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- REMARKS & COMMITMENT -->
+              <div class="form-group mt-3">
+                <label class="form-label-sm">Nhận xét hoặc ghi chú (Remarks or Repair Notes):</label>
+                <textarea class="form-control form-control-sm" rows="2" placeholder="Nhập ghi chú hoặc yêu cầu sửa chữa nếu có..."></textarea>
+              </div>
+
+              <!-- READY STATUS & SIGNATURES -->
+              <div class="opening-sign-panel mt-3">
+                <div class="ready-check-box">
+                  <div class="font-bold text-cyan mb-2">THIẾT BỊ ĐÃ HOÀN THÀNH KIỂM TRA VÀ SẴN SÀNG VẬN HÀNH:</div>
+                  <div class="ready-options">
+                    <label class="ready-opt yes"><input type="radio" name="ready_open" value="Y" checked> <span class="badge-tag success font-bold">✔ Y (CÓ / READY)</span></label>
+                    <label class="ready-opt no ml-3"><input type="radio" name="ready_open" value="N"> <span class="badge-tag danger font-bold">✖ N (CHƯA / NOT READY)</span></label>
+                  </div>
+                </div>
+
+                <div class="opening-sigs">
+                  <div class="sig-card">
+                    <div class="font-bold text-xs mb-1">CHỮ KÝ NVVH (Staff Signature):</div>
+                    <div class="text-xs text-success mb-2" id="preview_open_nvvh">✔ Đã ký (T.P. Văn Duy)</div>
+                    <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('open_nvvh', 'Ký Mở Cửa - NVVH')"><i class="fa-solid fa-pen-nib"></i> Ký tên</button>
+                  </div>
+                  <div class="sig-card">
+                    <div class="font-bold text-xs mb-1">CHỮ KÝ TRƯỞNG BỘ PHẬN (Head of Division):</div>
+                    <div class="text-xs text-muted mb-2" id="preview_open_tbp">Chờ duyệt</div>
+                    <button type="button" class="btn btn-xs btn-primary" onclick="openSignatureModal('open_tbp', 'Duyệt Mở Cửa - Trưởng BP')"><i class="fa-solid fa-stamp"></i> Phê duyệt</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-submit-panel glass-panel mt-4">
+                <button type="button" class="btn btn-secondary" onclick="saveDraft()"><i class="fa-regular fa-floppy-disk"></i> Lưu biểu mẫu Mở Cửa</button>
+                <button type="button" class="btn btn-primary" onclick="showToast('Đã hoàn thành Checklist Mở cửa cáp!', 'success')"><i class="fa-solid fa-check-double"></i> Chốt & Xác nhận Mở cửa đón khách</button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- PANE 2: SYSTEM DAILY CLOSING CHECKLIST -->
+          <div class="checklist-sub-pane" id="pane-closing" style="display: none;">
+            <div class="section-card glass-panel">
+              
+              <div class="checklist-official-header">
+                <div class="official-brand">
+                  <div class="brand-title">SUN WORLD BA NA HILLS</div>
+                  <div class="doc-main-title">DANH MỤC KIỂM TRA ĐÓNG CỬA CÁP HÀNG NGÀY</div>
+                  <div class="doc-sub-title">SYSTEM DAILY CLOSING CHECKLIST - BA NA CABLE CAR</div>
+                </div>
+                <div class="doc-meta-table">
+                  <div class="meta-row"><span>Mã biểu mẫu:</span> <strong>BNC-RO-DCC-001</strong></div>
+                  <div class="meta-row"><span>Hiệu đính // Rev:</span> <strong>1.1</strong></div>
+                  <div class="meta-row"><span>Ngày ban hành:</span> <strong>28 Dec '20</strong></div>
+                </div>
+              </div>
+
+              <!-- CODE RULE BANNER -->
+              <div class="code-rule-box mt-3 mb-3">
+                <div class="rule-title"><i class="fa-solid fa-circle-exclamation text-warning"></i> QUY ĐỊNH ĐÁNH MÃ KẾT QUẢ (DO NOT TICK, USE CODES):</div>
+                <div class="rule-pills">
+                  <span class="rule-pill pass"><strong>P</strong> = ĐẠT (PASSED)</span>
+                  <span class="rule-pill fail"><strong>F</strong> = KHÔNG ĐẠT [Không vận hành] (FAILED)</span>
+                  <span class="rule-pill monitor"><strong>S/M</strong> = ĐẠT NHƯNG CẦN GIÁM SÁT (SATISFIED BUT MONITOR)</span>
+                </div>
+              </div>
+
+              <!-- CLOSING META FORM -->
+              <div class="form-grid-4 mb-4">
+                <div class="form-group">
+                  <label class="form-label-sm">Ngày (Date):</label>
+                  <input type="date" class="form-control form-control-sm" value="2026-08-23" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label-sm">Thời gian bắt đầu (Time start):</label>
+                  <input type="time" class="form-control form-control-sm text-center" id="closeStart" value="16:30" onchange="calcClosingDuration()" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label-sm">Thời gian kết thúc (Time end):</label>
+                  <input type="time" class="form-control form-control-sm text-center" id="closeEnd" value="16:40" onchange="calcClosingDuration()" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label-sm">Thời gian thực hiện (Time taken):</label>
+                  <div class="meter-result text-center" id="closeTakenResult">10 phút</div>
+                </div>
+              </div>
+
+              <!-- CLOSING CHECKLIST TABLE -->
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 60px;" class="text-center">STT</th>
+                      <th>Các mục kiểm tra (Item to be checked) - Song ngữ Việt / Anh</th>
+                      <th style="width: 150px;" class="text-center">Kết quả (Result)</th>
+                      <th style="width: 250px;">Lưu ý (Remark)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Nhóm 1 -->
+                    <tr class="table-category-row">
+                      <td colspan="4" class="font-bold text-cyan"><i class="fa-solid fa-power-off"></i> 1. Hệ thống cáp – NVVH (System – Operator)</td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">1.1</td>
+                      <td>
+                        <div class="font-medium">Kiểm tra hệ thống và hàng chờ, đảm bảo không còn KH trên tuyến.</div>
+                        <div class="text-xs text-muted">Ensure the System and queue line is clear of guests.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">1.2</td>
+                      <td>
+                        <div class="font-medium">Đảm bảo đã cách ly BĐK.</div>
+                        <div class="text-xs text-muted">Ensure the Control Panel is isolated.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">1.3</td>
+                      <td>
+                        <div class="font-medium">Nhấn nút Dừng Khẩn Cấp của hệ thống.</div>
+                        <div class="text-xs text-muted">Press the E-stop of the System.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">1.4</td>
+                      <td>
+                        <div class="font-medium">Đảm bảo tất cả các công tắc đã được tắt theo đúng quy định.</div>
+                        <div class="text-xs text-muted">Ensure all switches are turned off in accordance with regulations.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">1.5</td>
+                      <td>
+                        <div class="font-medium">Hoàn thành Nhật Ký Vận Hành Cáp và các tài liệu vận hành khác.</div>
+                        <div class="text-xs text-muted">Complete System Operations Log and other operations documentation.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+
+                    <!-- Nhóm 2 -->
+                    <tr class="table-category-row">
+                      <td colspan="4" class="font-bold text-cyan"><i class="fa-solid fa-lock"></i> 2. Khu vực chung (General System Area)</td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">2.1</td>
+                      <td>
+                        <div class="font-medium">Đảm bảo toàn bộ khu vực cáp sạch sẽ.</div>
+                        <div class="text-xs text-muted">Ensure that the entire System area is clean.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">2.2</td>
+                      <td>
+                        <div class="font-medium">Đảm bảo bảng biển dừng đón khách đã được bố trí đầy đủ.</div>
+                        <div class="text-xs text-muted">Ensure all guest stop signs are properly in place.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">2.3</td>
+                      <td>
+                        <div class="font-medium">Đảm bảo cổng lối ra/vào đã đóng và khóa.</div>
+                        <div class="text-xs text-muted">Ensure the Entry and Exit gates and doors are closed and locked.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                    <tr>
+                      <td class="text-center font-bold">2.4</td>
+                      <td>
+                        <div class="font-medium">Đóng và khóa cửa phòng điều hành.</div>
+                        <div class="text-xs text-muted">Close and lock the Control Room door.</div>
+                      </td>
+                      <td class="text-center">
+                        <select class="form-control form-control-sm text-center font-bold text-success">
+                          <option value="P" selected>P (Đạt)</option>
+                          <option value="S/M">S/M (Giám sát)</option>
+                          <option value="F">F (Không đạt)</option>
+                        </select>
+                      </td>
+                      <td><input type="text" class="form-control form-control-sm" placeholder="Ghi chú..." /></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- REMARKS -->
+              <div class="form-group mt-3">
+                <label class="form-label-sm">Nhận xét hoặc ghi chú (Remarks or Repair Notes):</label>
+                <textarea class="form-control form-control-sm" rows="2" placeholder="Ví dụ: Cáp còn chạy đón khách muộn show diễn..."></textarea>
+              </div>
+
+              <!-- SIGNATURES -->
+              <div class="opening-sign-panel mt-3">
+                <div class="ready-check-box">
+                  <div class="text-xs text-muted">
+                    Tôi xác nhận rằng tôi đã thực hiện đầy đủ các mục kiểm tra trên.<br>
+                    <em>I certify that I have checked all of the above as required.</em>
+                  </div>
+                </div>
+
+                <div class="opening-sigs">
+                  <div class="sig-card">
+                    <div class="font-bold text-xs mb-1">CHỮ KÝ NVVH (Staff Signature):</div>
+                    <div class="text-xs text-success mb-2" id="preview_close_nvvh">✔ Đã ký (L.Q. Nam)</div>
+                    <button type="button" class="btn btn-xs btn-outline" onclick="openSignatureModal('close_nvvh', 'Ký Đóng Cửa - NVVH')"><i class="fa-solid fa-pen-nib"></i> Ký tên</button>
+                  </div>
+                  <div class="sig-card">
+                    <div class="font-bold text-xs mb-1">CHỮ KÝ TRƯỞNG BỘ PHẬN (Head of Division):</div>
+                    <div class="text-xs text-muted mb-2" id="preview_close_tbp">Chờ duyệt</div>
+                    <button type="button" class="btn btn-xs btn-primary" onclick="openSignatureModal('close_tbp', 'Duyệt Đóng Cửa - Trưởng BP')"><i class="fa-solid fa-stamp"></i> Phê duyệt</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-submit-panel glass-panel mt-4">
+                <button type="button" class="btn btn-secondary" onclick="saveDraft()"><i class="fa-regular fa-floppy-disk"></i> Lưu biểu mẫu Đóng Cửa</button>
+                <button type="button" class="btn btn-primary" onclick="showToast('Đã hoàn thành Checklist Đóng cửa cáp!', 'success')"><i class="fa-solid fa-check-double"></i> Chốt & Khóa ca vận hành</button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- ================= TAB 2: LỊCH SỬ & QUẢN LÝ DUYỆT CHỐT SỔ ================= -->
+        <div class="tab-content" id="tab-history">
+          <div class="section-card glass-panel">
+            <div class="section-header">
+              <div>
+                <h3 class="sec-title">Lịch Sử Nhật Ký Vận Hành Các Ca</h3>
+                <p class="text-sm text-muted">Dành cho Trưởng bộ phận / Quản lý tra cứu, kiểm tra các chỉ số kỹ thuật và duyệt chốt sổ.</p>
+              </div>
+              <div class="history-filter-bar">
+                <select class="form-control form-control-sm" style="width: 180px;">
+                  <option value="all">Tất cả tuyến cáp</option>
+                  <option value="L4" selected>Tuyến Cáp 4</option>
+                  <option value="L1">Tuyến Cáp 1</option>
+                </select>
+                <input type="date" class="form-control form-control-sm" value="2026-08-23" />
+                <button class="btn btn-sm btn-primary"><i class="fa-solid fa-filter"></i> Lọc</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Mã Ca</th>
+                    <th>Ngày vận hành</th>
+                    <th>Tuyến Cáp</th>
+                    <th>Trưởng Ca 1 & Ca 2</th>
+                    <th>Tổng giờ chạy</th>
+                    <th>Sự cố (Phút)</th>
+                    <th>Trạng thái sổ</th>
+                    <th class="text-center">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                  <tr>
+                    <td class="font-mono text-cyan">#NK-20260823-L4</td>
+                    <td>23/08/2026</td>
+                    <td><span class="badge-tag primary">Tuyến Cáp 4</span></td>
+                    <td>Nguyễn Văn A / Lê Hoàng Nam</td>
+                    <td>08h 45m</td>
+                    <td><span class="text-warning font-bold">13m (1 vụ)</span></td>
+                    <td><span class="badge-status warning"><i class="fa-regular fa-clock"></i> Chờ Quản lý duyệt</span></td>
+                    <td class="text-center">
+                      <button class="btn btn-xs btn-primary" onclick="approveShiftModal('#NK-20260823-L4')"><i class="fa-solid fa-stamp"></i> Duyệt chốt</button>
+                      <button class="btn btn-xs btn-outline" onclick="switchTab('tab-preview')"><i class="fa-solid fa-eye"></i> Xem sổ</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="font-mono text-cyan">#NK-20260822-L4</td>
+                    <td>22/08/2026</td>
+                    <td><span class="badge-tag primary">Tuyến Cáp 4</span></td>
+                    <td>Trần Văn Nam / Đặng Hải</td>
+                    <td>09h 10m</td>
+                    <td><span class="text-success">0m (Không)</span></td>
+                    <td><span class="badge-status success"><i class="fa-solid fa-circle-check"></i> Đã duyệt chốt sổ</span></td>
+                    <td class="text-center">
+                      <button class="btn btn-xs btn-outline" onclick="switchTab('tab-preview')"><i class="fa-solid fa-print"></i> Xuất PDF</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="font-mono text-cyan">#NK-20260821-L4</td>
+                    <td>21/08/2026</td>
+                    <td><span class="badge-tag primary">Tuyến Cáp 4</span></td>
+                    <td>Nguyễn Văn A / Lê Hoàng Nam</td>
+                    <td>08h 30m</td>
+                    <td><span class="text-warning font-bold">25m (2 vụ)</span></td>
+                    <td><span class="badge-status success"><i class="fa-solid fa-circle-check"></i> Đã duyệt chốt sổ</span></td>
+                    <td class="text-center">
+                      <button class="btn btn-xs btn-outline" onclick="switchTab('tab-preview')"><i class="fa-solid fa-print"></i> Xuất PDF</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- ================= TAB 3: XEM MẪU IN & XUẤT BÁO CÁO PDF / EXCEL ================= -->
+        <div class="tab-content" id="tab-preview">
+          <div class="export-top-toolbar glass-panel">
+            <div class="toolbar-title">
+              <i class="fa-solid fa-print text-cyan"></i>
+              <span>Xem Trước Mẫu In Sổ Nhật Ký Chuẩn A4 (Bản Điện Tử)</span>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary" onclick="window.print()"><i class="fa-solid fa-print"></i> In văn bản (A4)</button>
+              <button class="btn btn-secondary" onclick="showToast('Đang tạo và tải file Excel tổng hợp...','success')"><i class="fa-solid fa-file-excel text-success"></i> Xuất Excel</button>
+              <button class="btn btn-primary" onclick="showToast('Đang xuất bản PDF có chữ ký số...','success')"><i class="fa-solid fa-file-pdf"></i> Tải PDF Số Hóa</button>
+            </div>
+          </div>
+
+          <!-- A4 SHEET PREVIEW -->
+          <div class="a4-sheet-container">
+            <div class="a4-paper">
+              
+              <!-- PDF HEADER -->
+              <div class="pdf-header">
+                <div class="pdf-logo-col">
+                  <div class="pdf-company">SUN WORLD BA NA HILLS</div>
+                  <div class="pdf-dept">BAN VẬN HÀNH & KỸ THUẬT CÁP TREO</div>
+                </div>
+                <div class="pdf-title-col">
+                  <h2>SỔ NHẬT KÝ VẬN HÀNH CÁP TREO</h2>
+                  <div class="pdf-sub">MÃ TUYẾN: TUYẾN CÁP 4 | NGÀY: 23/08/2026</div>
+                </div>
+                <div class="pdf-code-col">
+                  <div>Mẫu số: 04/NK-VHCT</div>
+                  <div>Mã số ca: #NK-20260823-L4</div>
+                </div>
+              </div>
+
+              <!-- PDF BODY CONTENT -->
+              <div class="pdf-content-body">
+                <div class="pdf-info-row">
+                  <div><strong>Ga vận hành:</strong> Ga 9 (Hội An - Marseille)</div>
+                  <div><strong>Giờ mở máy:</strong> 06:30</div>
+                  <div><strong>Tổng thời gian chạy:</strong> 08 giờ 45 phút</div>
+                  <div><strong>Số cabin vận hành:</strong> 152 Cabin</div>
+                </div>
+
+                <div class="pdf-sec-title">I. THÔNG SỐ KỸ THUẬT CHÍNH TRONG CA</div>
+                <table class="pdf-table">
+                  <thead>
+                    <tr>
+                      <th>Hạng mục thông số</th>
+                      <th>Đầu ngày (07:00)</th>
+                      <th>10:00</th>
+                      <th>15:00</th>
+                      <th>Đánh giá an toàn</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Điện áp AC / DC</td>
+                      <td>382V / 220.4V</td>
+                      <td>380V / 221.0V</td>
+                      <td>385V / 219.8V</td>
+                      <td>Đạt chuẩn</td>
+                    </tr>
+                    <tr>
+                      <td>Tốc độ gió max Trụ 8 / 12 / 16 / 19 / 23 (m/s)</td>
+                      <td>6.5 / 7.0 / 8.4 / 9.2 / 10.1</td>
+                      <td>8.2 / 9.1 / 11.0 / 12.5 / 13.8</td>
+                      <td>10.5 / 15.2 / 12.3 / 13.1 / 13.5</td>
+                      <td>Gió mốc 15h trụ 12 tăng nhẹ</td>
+                    </tr>
+                    <tr>
+                      <td>Nhiệt độ 4 Mô tơ chính (°C)</td>
+                      <td>45.2 / 46.0 / 44.8 / 45.5</td>
+                      <td>58.6 / 59.0 / 57.5 / 58.2</td>
+                      <td>64.1 / 65.3 / 63.9 / 64.8</td>
+                      <td>Ổn định (&lt;80°C)</td>
+                    </tr>
+                    <tr>
+                      <td>Áp lực phanh SB / EB (Bar)</td>
+                      <td>115 / 142 Bar</td>
+                      <td>114 / 140 Bar</td>
+                      <td>115 / 141 Bar</td>
+                      <td>Đạt tiêu chuẩn</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="pdf-sec-title">II. CHECKLIST AN TOÀN & MẠCH DỪNG KHẨN CẤP</div>
+                <div class="pdf-checklist-summary">
+                  <span>✔ 8/8 Hạng mục kiểm tra đầu ca ĐẠT chuẩn.</span>
+                  <span>✔ Test mạch an toàn <code>STOP EB</code> Chủ Nhật: Khoảng cách dừng 8.4m, thời gian 2.8s (Bình thường).</span>
+                </div>
+
+                <div class="pdf-sec-title">III. SỰ CỐ & DỪNG CÁP TRONG CA</div>
+                <table class="pdf-table">
+                  <thead>
+                    <tr>
+                      <th>Thời gian dừng</th>
+                      <th>Downtime</th>
+                      <th>Phân loại</th>
+                      <th>Mô tả sự cố & Biện pháp khắc phục</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>10:15 - 10:28</td>
+                      <td>13 Phút</td>
+                      <td>Lỗi kỹ thuật</td>
+                      <td>Cảm biến cửa ga số 4 báo lệch tiếp điểm. Kỹ thuật viên vệ sinh sensor, reset mạch bình thường.</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <!-- PDF SIGNATURES -->
+                <div class="pdf-signature-row">
+                  <div class="pdf-sig-box">
+                    <div class="sig-role">TRƯỞNG CA 1</div>
+                    <div class="sig-name">Nguyễn Văn A</div>
+                    <div class="sig-digital-mark">✔ KÝ ĐIỆN TỬ: 23/08/2026 14:30</div>
+                  </div>
+                  <div class="pdf-sig-box">
+                    <div class="sig-role">TRƯỞNG CA 2</div>
+                    <div class="sig-name">Lê Hoàng Nam</div>
+                    <div class="sig-digital-mark">✔ KÝ ĐIỆN TỬ: 23/08/2026 22:30</div>
+                  </div>
+                  <div class="pdf-sig-box">
+                    <div class="sig-role">TRƯỞNG BỘ PHẬN PHÊ DUYỆT</div>
+                    <div class="sig-name">Phan Thanh Tùng</div>
+                    <div class="sig-digital-stamp">SUN WORLD BA NA HILLS<br>ĐÃ PHÊ DUYỆT SỔ CA</div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- SIGNATURE MODAL -->
+  <div class="modal-overlay" id="sigModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h4 class="modal-title" id="sigModalTitle"><i class="fa-solid fa-pen-nib text-cyan"></i> Ký Tên Điện Tử</h4>
+        <button class="modal-close" onclick="closeSignatureModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="text-sm text-muted">Vui lòng dùng ngón tay / bút cảm ứng (trên Tablet) hoặc rê chuột (trên PC) để ký vào khung bên dưới:</p>
+        <div class="canvas-wrapper">
+          <canvas id="signatureCanvas" width="500" height="200"></canvas>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="clearCanvas()"><i class="fa-solid fa-rotate-left"></i> Xóa & Ký lại</button>
+        <button class="btn btn-primary" onclick="saveSignature()"><i class="fa-solid fa-check"></i> Xác nhận chữ ký</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
